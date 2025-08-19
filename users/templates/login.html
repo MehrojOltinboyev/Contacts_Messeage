@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock title %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-sm border-0 p-4" style="max-width: 400px; width: 100%;">
+        <h3 class="text-center mb-4">🔑 Login</h3>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Error messages -->
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    Iltimos, quyidagi xatolarni to‘g‘rilang:
+                </div>
+            {% endif %}
+
+            <!-- Fields -->
+            {% for field in form %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Submit button -->
+            <button class="btn btn-dark w-100" type="submit">Kirish</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <small>Akkount yo‘qmi? <a href="{% url 'users:register' %}">Ro‘yxatdan o‘ting</a></small>
+        </div>
+    </div>
+</div>
+{% endblock content %}

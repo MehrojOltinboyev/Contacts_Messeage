@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">🏠 Home</h1>
+        <p class="lead text-muted">Saytning asosiy sahifasi</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- User Links -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">👤 Foydalanuvchi</h5>
+                    <p class="text-muted small">Ro‘yxatdan o‘tish, kirish va profilingizni boshqarish</p>
+                    <a href="{% url 'users:register' %}" class="btn btn-primary w-100 mb-2">Register</a>
+                    <a href="{% url 'users:login' %}" class="btn btn-outline-primary w-100 mb-2">Login</a>
+                    <a href="{% url 'users:profile' %}" class="btn btn-success w-100 mb-2">Profile</a>
+                    <a href="{% url 'users:profile_edit' %}" class="btn btn-warning w-100">Profile Edit</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Links -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">✉️ Xabarlar</h5>
+                    <p class="text-muted small">Xabar yuborish va barcha xabarlarni ko‘rish</p>
+                    <a href="{% url 'contacts:index' %}" class="btn btn-info text-white w-100 mb-2">Xabar yuborish</a>
+                    <a href="{% url 'contacts:messages_list' %}" class="btn btn-outline-info w-100">Barcha Xabarlar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extra Section (optional future use) -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">ℹ️ Qo‘shimcha</h5>
+                    <p class="text-muted small">Bu yerga boshqa bo‘limlarni qo‘shishingiz mumkin</p>
+                    <a href="/" class="btn btn-dark w-100">Bosh sahifaga qaytish</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock content %}
